@@ -1,19 +1,77 @@
 #include <stdio.h>
+#include "order.h"
+#include "heap.h"
+
+void displayMenu(void)
+{
+    printf("\n=========================================\n");
+    printf("              TradeFlow\n");
+    printf(" Stock Exchange Order Matching Engine\n");
+    printf("=========================================\n");
+
+    printf("\n1. Add Buy Order");
+    printf("\n2. Add Sell Order");
+    printf("\n3. Display Order Book");
+    printf("\n4. Execute Matching");
+    printf("\n5. View Trade History");
+    printf("\n6. Market Statistics");
+    printf("\n7. Exit");
+
+    printf("\n\nEnter your choice: ");
+}
 
 int main(void)
 {
-    printf("=========================================\n");
-    printf("        TradeFlow\n");
-    printf(" Stock Exchange Order Matching Engine\n");
-    printf("=========================================\n\n");
+    int choice;
+    
+    MaxHeap buyHeap;
+    initializeHeap(&buyHeap);
 
-    printf("1. Add Buy Order\n");
-    printf("2. Add Sell Order\n");
-    printf("3. Display Order Book\n");
-    printf("4. Execute Matching\n");
-    printf("5. View Trade History\n");
-    printf("6. Market Statistics\n");
-    printf("7. Exit\n");
+    MinHeap sellHeap;
+    initializeSellHeap(&sellHeap);
+
+    do
+    {
+        displayMenu();
+
+        scanf("%d", &choice);
+
+        switch (choice)
+        {
+            case 1:
+                addOrder(BUY, &buyHeap, NULL);
+                break;
+
+            case 2:
+                addOrder(SELL, NULL, &sellHeap);
+                break;
+
+           case 3:
+                displayBuyHeap(&buyHeap);
+                displaySellHeap(&sellHeap);
+                break;
+
+            case 4:
+                printf("\n[Feature coming soon] Execute Matching\n");
+                break;
+
+            case 5:
+                printf("\n[Feature coming soon] View Trade History\n");
+                break;
+
+            case 6:
+                printf("\n[Feature coming soon] Market Statistics\n");
+                break;
+
+            case 7:
+                printf("\nThank you for using TradeFlow!\n");
+                break;
+
+            default:
+                printf("\nInvalid choice! Please try again.\n");
+        }
+
+    } while (choice != 7);
 
     return 0;
 }

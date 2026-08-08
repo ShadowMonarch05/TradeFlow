@@ -4,7 +4,9 @@
 #include <time.h>
 
 #define MAX_TRADER_NAME 50
-#define MAX_STOCK_SYMBOL 10
+
+typedef struct MaxHeap MaxHeap;
+typedef struct MinHeap MinHeap;
 
 typedef enum
 {
@@ -12,13 +14,22 @@ typedef enum
     SELL
 } OrderType;
 
+typedef enum
+{
+    TCS,
+    INFY,
+    RELIANCE,
+    HDFCBANK,
+    ICICIBANK
+} Stock;
+
 typedef struct
 {
     int orderID;
 
     char traderName[MAX_TRADER_NAME];
 
-    char stockSymbol[MAX_STOCK_SYMBOL];
+    Stock stock;
 
     OrderType orderType;
 
@@ -31,5 +42,7 @@ typedef struct
     time_t timestamp;
 
 } Order;
+
+void addOrder(OrderType type, MaxHeap *buyHeap, MinHeap *sellHeap);
 
 #endif
