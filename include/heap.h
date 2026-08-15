@@ -50,4 +50,6 @@ void insertSellOrder(MinHeap *heap, Order order);
 
 void displaySellHeap(MinHeap *heap);
 
+Order extractMin(MinHeap *heap);
+
 #endif

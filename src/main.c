@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include "order.h"
 #include "heap.h"
+#include "matching.h"
 
 void displayMenu(void)
 {
@@ -52,7 +53,7 @@ int main(void)
                 break;
 
             case 4:
-                printf("\n[Feature coming soon] Execute Matching\n");
+                executeMatching(&buyHeap, &sellHeap);
                 break;
 
             case 5:

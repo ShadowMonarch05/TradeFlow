@@ -190,3 +190,46 @@ void displaySellHeap(MinHeap *heap)
 
     printf("=====================================\n");
 }
+
+Order extractMin(MinHeap *heap)
+{
+    Order minOrder = heap->orders[0];
+
+    heap->orders[0] = heap->orders[heap->size - 1];
+    heap->size--;
+
+    int i = 0;
+
+    while (1)
+    {
+        int left = 2 * i + 1;
+        int right = 2 * i + 2;
+        int smallest = i;
+
+        if (left < heap->size &&
+            hasHigherSellPriority(&heap->orders[left],
+                                   &heap->orders[smallest]))
+        {
+            smallest = left;
+        }
+
+        if (right < heap->size &&
+            hasHigherSellPriority(&heap->orders[right],
+                                   &heap->orders[smallest]))
+        {
+            smallest = right;
+        }
+
+        if (smallest == i)
+        {
+            break;
+        }
+
+        swapOrders(&heap->orders[i],
+                   &heap->orders[smallest]);
+
+        i = smallest;
+    }
+
+    return minOrder;
+}
