@@ -52,4 +52,14 @@ void displaySellHeap(MinHeap *heap);
 
 Order extractMin(MinHeap *heap);
 
+Order extractMax(MaxHeap *heap);
+
+int findBestBuyForStock(MaxHeap *heap, Stock stock);
+
+int findBestSellForStock(MinHeap *heap, Stock stock);
+
+void removeBuyOrderAt(MaxHeap *heap, int index);
+
+void removeSellOrderAt(MinHeap *heap, int index);
+
 #endif

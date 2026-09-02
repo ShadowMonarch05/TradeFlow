@@ -233,3 +233,308 @@ Order extractMin(MinHeap *heap)
 
     return minOrder;
 }
+
+Order extractMax(MaxHeap *heap)
+{
+    Order maxOrder = heap->orders[0];
+
+    heap->orders[0] = heap->orders[heap->size - 1];
+    heap->size--;
+
+    int i = 0;
+
+    while (1)
+    {
+        int left = 2 * i + 1;
+        int right = 2 * i + 2;
+        int largest = i;
+
+        if (left < heap->size &&
+            hasHigherBuyPriority(&heap->orders[left],
+                                 &heap->orders[largest]))
+        {
+            largest = left;
+        }
+
+        if (right < heap->size &&
+            hasHigherBuyPriority(&heap->orders[right],
+                                 &heap->orders[largest]))
+        {
+            largest = right;
+        }
+
+        if (largest == i)
+        {
+            break;
+        }
+
+        swapOrders(&heap->orders[i],
+                   &heap->orders[largest]);
+
+        i = largest;
+    }
+
+    return maxOrder;
+}
+
+int findBestBuyForStock(MaxHeap *heap, Stock stock)
+{
+    int bestIndex = -1;
+
+    for (int i = 0; i < heap->size; i++)
+    {
+        if (heap->orders[i].stock != stock)
+        {
+            continue;
+        }
+
+        if (bestIndex == -1 ||
+            hasHigherBuyPriority(&heap->orders[i],
+                                 &heap->orders[bestIndex]))
+        {
+            bestIndex = i;
+        }
+    }
+
+    return bestIndex;
+}
+
+
+int findBestSellForStock(MinHeap *heap, Stock stock)
+{
+    int bestIndex = -1;
+
+    for (int i = 0; i < heap->size; i++)
+    {
+        if (heap->orders[i].stock != stock)
+        {
+            continue;
+        }
+
+        if (bestIndex == -1 ||
+            hasHigherSellPriority(&heap->orders[i],
+                                  &heap->orders[bestIndex]))
+        {
+            bestIndex = i;
+        }
+    }
+
+    return bestIndex;
+}
+
+void removeBuyOrderAt(MaxHeap *heap, int index)
+{
+    if (index < 0 || index >= heap->size)
+    {
+        return;
+    }
+
+    heap->orders[index] = heap->orders[heap->size - 1];
+    heap->size--;
+
+    if (index == 0)
+    {
+        int current = index;
+
+        while (1)
+        {
+            int left = 2 * current + 1;
+            int right = 2 * current + 2;
+            int largest = current;
+
+            if (left < heap->size &&
+                hasHigherBuyPriority(&heap->orders[left],
+                                     &heap->orders[largest]))
+            {
+                largest = left;
+            }
+
+            if (right < heap->size &&
+                hasHigherBuyPriority(&heap->orders[right],
+                                     &heap->orders[largest]))
+            {
+                largest = right;
+            }
+
+            if (largest == current)
+            {
+                break;
+            }
+
+            swapOrders(&heap->orders[current],
+                       &heap->orders[largest]);
+
+            current = largest;
+        }
+
+        return;
+    }
+
+    int parent = (index - 1) / 2;
+
+    if (hasHigherBuyPriority(&heap->orders[index],
+                             &heap->orders[parent]))
+    {
+        int current = index;
+
+        while (current > 0)
+        {
+            parent = (current - 1) / 2;
+
+            if (hasHigherBuyPriority(&heap->orders[parent],
+                                     &heap->orders[current]))
+            {
+                break;
+            }
+
+            swapOrders(&heap->orders[parent],
+                       &heap->orders[current]);
+
+            current = parent;
+        }
+    }
+    else
+    {
+        int current = index;
+
+        while (1)
+        {
+            int left = 2 * current + 1;
+            int right = 2 * current + 2;
+            int largest = current;
+
+            if (left < heap->size &&
+                hasHigherBuyPriority(&heap->orders[left],
+                                     &heap->orders[largest]))
+            {
+                largest = left;
+            }
+
+            if (right < heap->size &&
+                hasHigherBuyPriority(&heap->orders[right],
+                                     &heap->orders[largest]))
+            {
+                largest = right;
+            }
+
+            if (largest == current)
+            {
+                break;
+            }
+
+            swapOrders(&heap->orders[current],
+                       &heap->orders[largest]);
+
+            current = largest;
+        }
+    }
+}
+
+
+void removeSellOrderAt(MinHeap *heap, int index)
+{
+    if (index < 0 || index >= heap->size)
+    {
+        return;
+    }
+
+    heap->orders[index] = heap->orders[heap->size - 1];
+    heap->size--;
+
+    if (index == 0)
+    {
+        int current = index;
+
+        while (1)
+        {
+            int left = 2 * current + 1;
+            int right = 2 * current + 2;
+            int smallest = current;
+
+            if (left < heap->size &&
+                hasHigherSellPriority(&heap->orders[left],
+                                      &heap->orders[smallest]))
+            {
+                smallest = left;
+            }
+
+            if (right < heap->size &&
+                hasHigherSellPriority(&heap->orders[right],
+                                      &heap->orders[smallest]))
+            {
+                smallest = right;
+            }
+
+            if (smallest == current)
+            {
+                break;
+            }
+
+            swapOrders(&heap->orders[current],
+                       &heap->orders[smallest]);
+
+            current = smallest;
+        }
+
+        return;
+    }
+
+    int parent = (index - 1) / 2;
+
+    if (hasHigherSellPriority(&heap->orders[index],
+                              &heap->orders[parent]))
+    {
+        int current = index;
+
+        while (current > 0)
+        {
+            parent = (current - 1) / 2;
+
+            if (hasHigherSellPriority(&heap->orders[parent],
+                                      &heap->orders[current]))
+            {
+                break;
+            }
+
+            swapOrders(&heap->orders[parent],
+                       &heap->orders[current]);
+
+            current = parent;
+        }
+    }
+    else
+    {
+        int current = index;
+
+        while (1)
+        {
+            int left = 2 * current + 1;
+            int right = 2 * current + 2;
+            int smallest = current;
+
+            if (left < heap->size &&
+                hasHigherSellPriority(&heap->orders[left],
+                                      &heap->orders[smallest]))
+            {
+                smallest = left;
+            }
+
+            if (right < heap->size &&
+                hasHigherSellPriority(&heap->orders[right],
+                                      &heap->orders[smallest]))
+            {
+                smallest = right;
+            }
+
+            if (smallest == current)
+            {
+                break;
+            }
+
+            swapOrders(&heap->orders[current],
+                       &heap->orders[smallest]);
+
+            current = smallest;
+        }
+    }
+}
