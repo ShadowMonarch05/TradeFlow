@@ -4,7 +4,7 @@
 #include "matching.h"
 #include "trade.h"
 
-void executeMatching(MaxHeap *buyHeap, MinHeap *sellHeap)
+void executeMatching(MaxHeap *buyHeap, MinHeap *sellHeap, TradeNode **tradeHistory)
 {
     int tradeCount = 0;
 
@@ -74,8 +74,10 @@ void executeMatching(MaxHeap *buyHeap, MinHeap *sellHeap)
             trade.price = bestSell->price;
 
             trade.quantity = tradeQuantity;
-
+            
             trade.tradeTime = time(NULL);
+
+            addTrade(tradeHistory, trade);
 
             /*
              * Update remaining quantities.

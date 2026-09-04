@@ -2,6 +2,7 @@
 #include "order.h"
 #include "heap.h"
 #include "matching.h"
+#include "trade.h"
 
 void displayMenu(void)
 {
@@ -31,6 +32,8 @@ int main(void)
     MinHeap sellHeap;
     initializeSellHeap(&sellHeap);
 
+    TradeNode *tradeHistory = NULL;
+
     do
     {
         displayMenu();
@@ -53,11 +56,11 @@ int main(void)
                 break;
 
             case 4:
-                executeMatching(&buyHeap, &sellHeap);
+                executeMatching(&buyHeap, &sellHeap, &tradeHistory);
                 break;
 
             case 5:
-                printf("\n[Feature coming soon] View Trade History\n");
+                displayTradeHistory(tradeHistory);
                 break;
 
             case 6:

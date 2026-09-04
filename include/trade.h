@@ -21,6 +21,19 @@ typedef struct
 
 } Trade;
 
+typedef struct TradeNode
+{
+    Trade trade;
+    struct TradeNode *next;
+
+} TradeNode;
+
 int generateTradeID(void);
+
+TradeNode *createTradeNode(Trade trade);
+
+void addTrade(TradeNode **head, Trade trade);
+
+void displayTradeHistory(TradeNode *head);
 
 #endif
