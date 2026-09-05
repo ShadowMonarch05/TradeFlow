@@ -4,6 +4,7 @@
 #include "matching.h"
 #include "trade.h"
 #include "statistics.h"
+#include "persistence.h"
 
 void displayMenu(void)
 {
@@ -18,7 +19,8 @@ void displayMenu(void)
     printf("\n4. Execute Matching");
     printf("\n5. View Trade History");
     printf("\n6. Market Statistics");
-    printf("\n7. Exit");
+    printf("\n7. Save Trade History");
+    printf("\n8. Exit");
 
     printf("\n\nEnter your choice: ");
 }
@@ -69,6 +71,10 @@ int main(void)
                 break;
 
             case 7:
+                saveTradeHistory(tradeHistory);
+                break;
+
+            case 8:
                 printf("\nThank you for using TradeFlow!\n");
                 break;
 
@@ -76,7 +82,7 @@ int main(void)
                 printf("\nInvalid choice! Please try again.\n");
         }
 
-    } while (choice != 7);
+    } while (choice != 8);
 
     return 0;
 }
