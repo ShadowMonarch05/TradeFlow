@@ -3,6 +3,7 @@
 #include "heap.h"
 #include "matching.h"
 #include "trade.h"
+#include "statistics.h"
 
 void displayMenu(void)
 {
@@ -64,7 +65,7 @@ int main(void)
                 break;
 
             case 6:
-                printf("\n[Feature coming soon] Market Statistics\n");
+                displayMarketStatistics(tradeHistory);
                 break;
 
             case 7:
