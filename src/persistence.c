@@ -34,3 +34,34 @@ void saveTradeHistory(TradeNode *tradeHistory)
 
     printf("\nTrade history saved successfully to trades.txt\n");
 }
+
+TradeNode *loadTradeHistory(void)
+{
+    FILE *file = fopen("trades.txt", "r");
+
+    if (file == NULL)
+    {
+        return NULL;
+    }
+
+    TradeNode *head = NULL;
+
+    Trade trade;
+
+    while (fscanf(file,
+                  "%d %d %d %d %f %d %ld",
+                  &trade.tradeID,
+                  &trade.buyOrderID,
+                  &trade.sellOrderID,
+                  (int *)&trade.stock,
+                  &trade.price,
+                  &trade.quantity,
+                  (long *)&trade.tradeTime) == 7)
+    {
+        addTrade(&head, trade);
+    }
+
+    fclose(file);
+
+    return head;
+}

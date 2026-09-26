@@ -5,4 +5,6 @@
 
 void saveTradeHistory(TradeNode *tradeHistory);
 
+TradeNode *loadTradeHistory(void);
+
 #endif

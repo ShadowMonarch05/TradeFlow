@@ -35,7 +35,7 @@ int main(void)
     MinHeap sellHeap;
     initializeSellHeap(&sellHeap);
 
-    TradeNode *tradeHistory = NULL;
+    TradeNode *tradeHistory = loadTradeHistory();
 
     do
     {
