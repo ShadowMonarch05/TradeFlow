@@ -11,9 +11,7 @@ static int nextOrderID = 1;
 void addOrder(OrderType type, MaxHeap *buyHeap, MinHeap *sellHeap)
 {
     Order order;
-
-    order.orderID = nextOrderID++;
-
+    
     order.orderType = type;
 
     order.remainingQuantity = 0;
@@ -28,9 +26,17 @@ void addOrder(OrderType type, MaxHeap *buyHeap, MinHeap *sellHeap)
     int choice;
 
     printf("\nChoose Stock (1-5): ");
-    scanf("%d", &choice);
 
-    if(choice < 1 || choice > 5)
+    if (scanf("%d", &choice) != 1)
+    {
+        printf("\nInvalid stock selection!\n");
+
+        while (getchar() != '\n');
+
+        return;
+    }
+
+    if (choice < 1 || choice > 5)
     {
         printf("\nInvalid stock!\n");
         return;
@@ -39,10 +45,40 @@ void addOrder(OrderType type, MaxHeap *buyHeap, MinHeap *sellHeap)
     order.stock = (Stock)(choice - 1);
 
     printf("Enter Price: ");
-    scanf("%f", &order.price);
+
+    if (scanf("%f", &order.price) != 1)
+    {
+        printf("\nInvalid price!\n");
+
+        while (getchar() != '\n');
+
+        return;
+    }
+
+    if (order.price <= 0)
+    {
+        printf("\nPrice must be greater than 0.\n");
+        return;
+    }
 
     printf("Enter Quantity: ");
-    scanf("%d", &order.quantity);
+
+    if (scanf("%d", &order.quantity) != 1)
+    {
+        printf("\nInvalid quantity!\n");
+
+        while (getchar() != '\n');
+
+        return;
+    }
+
+    if (order.quantity <= 0)
+    {
+        printf("\nQuantity must be greater than 0.\n");
+        return;
+    }
+
+    order.orderID = nextOrderID++;
 
     order.remainingQuantity = order.quantity;
 

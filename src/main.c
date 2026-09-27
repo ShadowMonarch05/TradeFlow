@@ -41,7 +41,14 @@ int main(void)
     {
         displayMenu();
 
-        scanf("%d", &choice);
+        if (scanf("%d", &choice) != 1)
+        {
+            printf("\nInvalid choice! Please enter a number from 1 to 8.\n");
+
+            while (getchar() != '\n');
+
+            continue;
+        }
 
         switch (choice)
         {
