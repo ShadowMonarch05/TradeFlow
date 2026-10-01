@@ -29,6 +29,10 @@ TradeNode *createTradeNode(Trade trade)
 
 void addTrade(TradeNode **head, Trade trade)
 {
+    if (trade.tradeID >= nextTradeID)
+    {
+        nextTradeID = trade.tradeID + 1;
+    }
     TradeNode *newNode = createTradeNode(trade);
 
     if (newNode == NULL)
